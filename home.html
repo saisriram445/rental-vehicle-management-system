@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rental Vehicle Management</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #eef2ff, #fdf2f8, #eff6ff);
+            color: #1e293b;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            padding: 40px;
+        }
+
+        h1 {
+            font-size: 36px;
+            color: #4338ca;
+            margin-bottom: 30px;
+        }
+
+        a, button {
+            display: inline-block;
+            padding: 12px 24px;
+            background: linear-gradient(135deg, #6366f1, #8b5cf6);
+            color: white;
+            text-decoration: none;
+            border: none;
+            border-radius: 10px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s ease;
+        }
+
+        a:hover, button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 18px rgba(99, 102, 241, 0.25);
+        }
+
+        .container {
+            width: 100%;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 25px;
+            margin-top: 35px;
+        }
+
+        .card {
+            width: 280px;
+            background: rgba(255, 255, 255, 0.9);
+            border: 1px solid #e0e7ff;
+            border-radius: 20px;
+            padding: 25px;
+            text-align: center;
+            box-shadow: 0 8px 25px rgba(99, 102, 241, 0.08);
+            transition: 0.35s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 35px rgba(99, 102, 241, 0.18);
+        }
+
+        .card img {
+            width: 180px;
+            height: 130px;
+            object-fit: cover;
+            border-radius: 12px;
+            border: 3px solid #c7d2fe;
+            margin-bottom: 18px;
+        }
+
+        .card h2 {
+            color: #4f46e5;
+            font-size: 22px;
+            margin-bottom: 15px;
+        }
+
+        .card p {
+            color: #475569;
+            font-size: 15px;
+            margin: 12px 0;
+        }
+
+        .card a {
+            margin-top: 10px;
+            margin-right: 3px;
+            padding: 9px 15px;
+            font-size: 13px;
+        }
+
+        .card form {
+            margin-top: 10px;
+        }
+
+        .card button {
+            background: linear-gradient(135deg, #fb7185, #e11d48);
+            width: 100%;
+        }
+
+        .status {
+            font-weight: bold;
+        }
+
+        .available {
+            color: green;
+        }
+
+        .rented {
+            color: red;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>RENTAL VEHICLE MANAGEMENT</h1>
+
+    <a href="/vehicles/add">ADD VEHICLE</a>
+
+    <div class="container">
+
+        {% for veh in v %}
+
+        <div class="card">
+
+            <img src="{{veh[6]}}" alt="Vehicle Image">
+
+            <h2>{{veh[1]}}</h2>
+
+            <p>Vehicle ID : {{veh[0]}}</p>
+
+            <p>Type : {{veh[2]}}</p>
+
+            <p>Registration : {{veh[3]}}</p>
+
+            <p>Fuel : {{veh[4]}}</p>
+
+            <p>Price Per Day : ₹{{veh[5]}}</p>
+
+            <p class="status">
+                {% if veh[7] == 1 %}
+                    <span class="available">Available</span>
+                {% else %}
+                    <span class="rented">Rented</span>
+                {% endif %}
+            </p>
+
+            <a href="/vehicles/{{veh[0]}}">VIEW</a>
+
+            <a href="/vehicles/edit/{{veh[0]}}">UPDATE</a>
+
+            <form action="/vehicles/del/{{veh[0]}}" method="post">
+
+                <button type="submit">DELETE</button>
+
+            </form>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</body>
+</html>
