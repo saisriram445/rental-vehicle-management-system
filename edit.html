@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Vehicle</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: #f4f7fc;
+            color: #1e293b;
+            padding: 40px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #172554;
+            margin-bottom: 30px;
+            font-size: 30px;
+        }
+
+        form {
+            width: 450px;
+            margin: auto;
+            background: white;
+            padding: 35px;
+            border-radius: 16px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+        }
+
+        label {
+            display: block;
+            font-size: 15px;
+            font-weight: 600;
+            color: #334155;
+            margin-bottom: 8px;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            font-size: 15px;
+            outline: none;
+            background: #f8fafc;
+        }
+
+        input:focus, select:focus {
+            border-color: royalblue;
+            background: white;
+        }
+
+        button {
+            width: 100%;
+            padding: 13px;
+            background: linear-gradient(135deg, #2563eb, #4f46e5);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: darkblue;
+            transform: translateY(-2px);
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>UPDATE VEHICLE DETAILS</h1>
+
+    <form action="/vehicles/edit/{{veh[0]}}" method="post">
+
+        <label>Vehicle Name / Model:</label>
+        <input type="text" name="name" value="{{veh[1]}}" required>
+        <br><br>
+
+        <label>Vehicle Type:</label>
+        <select name="type" required>
+            <option value="Car" {% if veh[2] == "Car" %}selected{% endif %}>Car</option>
+            <option value="Bike" {% if veh[2] == "Bike" %}selected{% endif %}>Bike</option>
+            <option value="Scooter" {% if veh[2] == "Scooter" %}selected{% endif %}>Scooter</option>
+            <option value="SUV" {% if veh[2] == "SUV" %}selected{% endif %}>SUV</option>
+        </select>
+        <br><br>
+
+        <label>Registration Number:</label>
+        <input type="text" name="regno" value="{{veh[3]}}" required>
+        <br><br>
+
+        <label>Fuel Type:</label>
+        <select name="fuel" required>
+            <option value="Petrol" {% if veh[4] == "Petrol" %}selected{% endif %}>Petrol</option>
+            <option value="Diesel" {% if veh[4] == "Diesel" %}selected{% endif %}>Diesel</option>
+            <option value="Electric" {% if veh[4] == "Electric" %}selected{% endif %}>Electric</option>
+            <option value="CNG" {% if veh[4] == "CNG" %}selected{% endif %}>CNG</option>
+        </select>
+        <br><br>
+
+        <label>Rental Price Per Day (₹):</label>
+        <input type="number" name="price" value="{{veh[5]}}" min="0" required>
+        <br><br>
+
+        <label>Vehicle Image URL:</label>
+        <input type="text" name="image" value="{{veh[6]}}">
+        <br><br>
+
+        <label>Availability:</label>
+        <select name="status">
+            <option value="1" {% if veh[7] == 1 %}selected{% endif %}>Available</option>
+            <option value="0" {% if veh[7] == 0 %}selected{% endif %}>Rented</option>
+        </select>
+        <br><br>
+
+        <button type="submit">UPDATE VEHICLE</button>
+
+    </form>
+
+</body>
+</html>
