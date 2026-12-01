@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Vehicle</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: #f4f7fc;
+            color: #1e293b;
+            padding: 40px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #172554;
+            margin-bottom: 30px;
+            font-size: 30px;
+        }
+
+        form {
+            width: 450px;
+            margin: auto;
+            background: white;
+            padding: 35px;
+            border-radius: 16px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+        }
+
+        label {
+            display: block;
+            font-size: 15px;
+            font-weight: 600;
+            color: #334155;
+            margin-bottom: 8px;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            font-size: 15px;
+            outline: none;
+            background: #f8fafc;
+        }
+
+        input:focus, select:focus {
+            border-color: royalblue;
+            background: white;
+        }
+
+        button {
+            width: 100%;
+            padding: 13px;
+            background: linear-gradient(135deg, #2563eb, #4f46e5);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s ease;
+        }
+
+        button:hover {
+            background: darkblue;
+            transform: translateY(-2px);
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>ADD VEHICLE</h1>
+
+    <form action="/vehicles/add" method="post">
+
+        <label>Vehicle Name / Model:</label>
+        <input type="text" name="name" required>
+        <br><br>
+
+        <label>Vehicle Type:</label>
+        <select name="type" required>
+            <option value="">Select Type</option>
+            <option value="Car">Car</option>
+            <option value="Bike">Bike</option>
+            <option value="Scooter">Scooter</option>
+            <option value="SUV">SUV</option>
+        </select>
+        <br><br>
+
+        <label>Registration Number:</label>
+        <input type="text" name="regno" required>
+        <br><br>
+
+        <label>Fuel Type:</label>
+        <select name="fuel" required>
+            <option value="">Select Fuel</option>
+            <option value="Petrol">Petrol</option>
+            <option value="Diesel">Diesel</option>
+            <option value="Electric">Electric</option>
+            <option value="CNG">CNG</option>
+        </select>
+        <br><br>
+
+        <label>Rental Price Per Day (₹):</label>
+        <input type="number" name="price" min="0" required>
+        <br><br>
+
+        <label>Vehicle Image URL:</label>
+        <input type="text" name="image">
+        <br><br>
+
+        <label>Availability:</label>
+        <select name="status">
+            <option value="1">Available</option>
+            <option value="0">Rented</option>
+        </select>
+        <br><br>
+
+        <button type="submit">ADD VEHICLE</button>
+
+    </form>
+
+</body>
+</html>
